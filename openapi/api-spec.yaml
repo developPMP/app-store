@@ -1,0 +1,365 @@
+openapi: 3.0.3
+info:
+  title: App Store - Producto API
+  version: 1.0.0
+  description: CRUD de Productos - Contract First + Hexagonal Architecture
+
+servers:
+  - url: https://tu-api.azurewebsites.net
+    description: Azure Production
+  - url: http://localhost:8080
+    description: Local Development
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/productos:
+    get:
+      operationId: listarProductos
+      summary: Lista productos con paginación
+      tags: [Productos]
+      parameters:
+        - $ref: '#/components/parameters/PageParam'
+        - $ref: '#/components/parameters/SizeParam'
+        - name: nombre
+          in: query
+          description: Filtrar por nombre (búsqueda parcial)
+          required: false
+          schema:
+            type: string
+          example: "Laptop"
+      responses:
+        '200':
+          description: Lista paginada de productos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoPageResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    post:
+      operationId: crearProducto
+      summary: Crea un nuevo producto
+      tags: [Productos]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CrearProductoRequest'
+      responses:
+        '201':
+          description: Producto creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+          headers:
+            Location:
+              description: URI del producto creado
+              schema:
+                type: string
+                example: /api/productos/P01
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/productos/{codigo}:
+    parameters:
+      - $ref: '#/components/parameters/CodigoParam'
+
+    get:
+      operationId: obtenerProducto
+      summary: Obtiene un producto por código
+      tags: [Productos]
+      responses:
+        '200':
+          description: Producto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    put:
+      operationId: actualizarProducto
+      summary: Actualiza un producto existente
+      tags: [Productos]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActualizarProductoRequest'
+      responses:
+        '200':
+          description: Producto actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductoResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+    delete:
+      operationId: eliminarProducto
+      summary: Elimina un producto por código
+      tags: [Productos]
+      responses:
+        '204':
+          description: Producto eliminado
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/impresion/datos/{tipo}/{id}:
+    get:
+      operationId: obtenerDatosImpresion
+      summary: Obtiene datos + SAS URL de plantilla para impresión
+      tags: [Impresion]
+      parameters:
+        - name: tipo
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [factura, recibo, reporte]
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Datos para impresión
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatosImpresionResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/mf-config:
+    get:
+      operationId: obtenerMfConfig
+      summary: Configuración dinámica de microfrontends filtrada por roles
+      tags: [MfConfig]
+      responses:
+        '200':
+          description: Manifiesto MF filtrado por roles del JWT
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MfConfigResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    CodigoParam:
+      name: codigo
+      in: path
+      required: true
+      description: Código del producto (P01, P02, etc.)
+      schema:
+        type: string
+        pattern: '^P\d{2,}$'
+      example: P01
+
+    PageParam:
+      name: page
+      in: query
+      description: Número de página (0-indexed)
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+
+    SizeParam:
+      name: size
+      in: query
+      description: Cantidad de elementos por página
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+
+  schemas:
+    CrearProductoRequest:
+      type: object
+      required:
+        - nombre
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: "Laptop HP ProBook"
+        descripcion:
+          type: string
+          maxLength: 500
+          example: "Laptop HP ProBook 450 G10, Intel Core i7, 16GB RAM, 512GB SSD"
+
+    ActualizarProductoRequest:
+      type: object
+      required:
+        - nombre
+      properties:
+        nombre:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: "Laptop HP ProBook 450"
+        descripcion:
+          type: string
+          maxLength: 500
+          example: "Laptop HP ProBook 450 G10, Intel Core i7, 32GB RAM, 1TB SSD"
+
+    ProductoResponse:
+      type: object
+      properties:
+        codigo:
+          type: string
+          pattern: '^P\d{2,}$'
+          example: "P01"
+        nombre:
+          type: string
+          example: "Laptop HP ProBook"
+        descripcion:
+          type: string
+          example: "Laptop HP ProBook 450 G10, Intel Core i7, 16GB RAM, 512GB SSD"
+
+    ProductoPageResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductoResponse'
+        page:
+          type: integer
+          example: 0
+        size:
+          type: integer
+          example: 20
+        totalElements:
+          type: integer
+          format: int64
+          example: 45
+        totalPages:
+          type: integer
+          example: 3
+
+    DatosImpresionResponse:
+      type: object
+      properties:
+        datos:
+          type: object
+          additionalProperties: true
+        plantillaUrl:
+          type: string
+          format: uri
+
+    MfConfigResponse:
+      type: object
+      properties:
+        microfrontends:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/MfEntry'
+        featureFlags:
+          type: object
+          additionalProperties:
+            type: boolean
+        version:
+          type: string
+
+    MfEntry:
+      type: object
+      properties:
+        remoteEntry:
+          type: string
+        exposedModule:
+          type: string
+        displayName:
+          type: string
+        routePath:
+          type: string
+        enabled:
+          type: boolean
+        roles:
+          type: array
+          items:
+            type: string
+        icon:
+          type: string
+        order:
+          type: integer
+
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 400
+        error:
+          type: string
+          example: "Bad Request"
+        message:
+          type: string
+          example: "El nombre del producto es obligatorio"
+        timestamp:
+          type: string
+          format: date-time
+
+  responses:
+    BadRequest:
+      description: Datos de entrada inválidos
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Token JWT inválido o expirado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Conflict:
+      description: Recurso ya existe
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

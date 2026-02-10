@@ -1,0 +1,1134 @@
+{
+	"_type": "Project",
+	"_id": "AAAAAAFF+h6SjaM2Hec=",
+	"name": "CrearProducto",
+	"ownedElements": [
+		{
+			"_type": "UMLModel",
+			"_id": "AAAAAAFF+qBWK6M3Z8Y=",
+			"_parent": {
+				"$ref": "AAAAAAFF+h6SjaM2Hec="
+			},
+			"name": "Model",
+			"ownedElements": [
+				{
+					"_type": "UMLCollaboration",
+					"_id": "AAAAAAGNcrearprod001=",
+					"_parent": {
+						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
+					},
+					"name": "Crear Producto - Flujo Completo",
+					"ownedElements": [
+						{
+							"_type": "UMLInteraction",
+							"_id": "AAAAAAGNcrearprod002=",
+							"_parent": {
+								"$ref": "AAAAAAGNcrearprod001="
+							},
+							"name": "Interaction1",
+							"ownedElements": [
+								{
+									"_type": "UMLSequenceDiagram",
+									"_id": "AAAAAAGNcrearprod003=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "POST /api/productos - Crear Producto",
+									"ownedViews": [
+										{
+											"_type": "UMLSeqLifelineView",
+											"_id": "AAAAAAGNlifeline001=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNlifeline001model="
+											},
+											"subViews": [
+												{
+													"_type": "UMLNameCompartmentView",
+													"_id": "AAAAAAGNlifeline001name=",
+													"_parent": {
+														"$ref": "AAAAAAGNlifeline001="
+													},
+													"model": {
+														"$ref": "AAAAAAGNlifeline001model="
+													},
+													"subViews": [
+														{
+															"_type": "LabelView",
+															"_id": "AAAAAAGNlifeline001label=",
+															"_parent": {
+																"$ref": "AAAAAAGNlifeline001name="
+															},
+															"text": "Cliente HTTP"
+														}
+													]
+												}
+											],
+											"left": 50,
+											"top": 50,
+											"width": 120,
+											"height": 1200
+										},
+										{
+											"_type": "UMLSeqLifelineView",
+											"_id": "AAAAAAGNlifeline002=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+													},
+											"model": {
+												"$ref": "AAAAAAGNlifeline002model="
+											},
+											"subViews": [
+												{
+													"_type": "UMLNameCompartmentView",
+													"_id": "AAAAAAGNlifeline002name=",
+													"_parent": {
+														"$ref": "AAAAAAGNlifeline002="
+													},
+													"model": {
+														"$ref": "AAAAAAGNlifeline002model="
+													},
+													"subViews": [
+														{
+															"_type": "LabelView",
+															"_id": "AAAAAAGNlifeline002label=",
+															"_parent": {
+																"$ref": "AAAAAAGNlifeline002name="
+															},
+															"text": "Security Filter (JWT)"
+														}
+													]
+												}
+											],
+											"left": 220,
+											"top": 50,
+											"width": 150,
+											"height": 1200
+										},
+										{
+											"_type": "UMLSeqLifelineView",
+											"_id": "AAAAAAGNlifeline003=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNlifeline003model="
+											},
+											"subViews": [
+												{
+													"_type": "UMLNameCompartmentView",
+													"_id": "AAAAAAGNlifeline003name=",
+													"_parent": {
+														"$ref": "AAAAAAGNlifeline003="
+													},
+													"model": {
+														"$ref": "AAAAAAGNlifeline003model="
+													},
+													"subViews": [
+														{
+															"_type": "LabelView",
+															"_id": "AAAAAAGNlifeline003label=",
+															"_parent": {
+																"$ref": "AAAAAAGNlifeline003name="
+															},
+															"text": "ProductoResource"
+														}
+													]
+												}
+											],
+											"left": 420,
+											"top": 50,
+											"width": 150,
+											"height": 1200
+										},
+										{
+											"_type": "UMLSeqLifelineView",
+											"_id": "AAAAAAGNlifeline004=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNlifeline004model="
+											},
+											"subViews": [
+												{
+													"_type": "UMLNameCompartmentView",
+													"_id": "AAAAAAGNlifeline004name=",
+													"_parent": {
+														"$ref": "AAAAAAGNlifeline004="
+													},
+													"model": {
+														"$ref": "AAAAAAGNlifeline004model="
+													},
+													"subViews": [
+														{
+															"_type": "LabelView",
+															"_id": "AAAAAAGNlifeline004label=",
+															"_parent": {
+																"$ref": "AAAAAAGNlifeline004name="
+															},
+															"text": "ProductoService"
+														}
+													]
+												}
+											],
+											"left": 620,
+											"top": 50,
+											"width": 150,
+											"height": 1200
+										},
+										{
+											"_type": "UMLSeqLifelineView",
+											"_id": "AAAAAAGNlifeline005=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNlifeline005model="
+											},
+											"subViews": [
+												{
+													"_type": "UMLNameCompartmentView",
+													"_id": "AAAAAAGNlifeline005name=",
+													"_parent": {
+														"$ref": "AAAAAAGNlifeline005="
+													},
+													"model": {
+														"$ref": "AAAAAAGNlifeline005model="
+													},
+													"subViews": [
+														{
+															"_type": "LabelView",
+															"_id": "AAAAAAGNlifeline005label=",
+															"_parent": {
+																"$ref": "AAAAAAGNlifeline005name="
+															},
+															"text": "ProductoRepository"
+														}
+													]
+												}
+											],
+											"left": 820,
+											"top": 50,
+											"width": 160,
+											"height": 1200
+										},
+										{
+											"_type": "UMLSeqLifelineView",
+											"_id": "AAAAAAGNlifeline006=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNlifeline006model="
+											},
+											"subViews": [
+												{
+													"_type": "UMLNameCompartmentView",
+													"_id": "AAAAAAGNlifeline006name=",
+													"_parent": {
+														"$ref": "AAAAAAGNlifeline006="
+													},
+													"model": {
+														"$ref": "AAAAAAGNlifeline006model="
+													},
+													"subViews": [
+														{
+															"_type": "LabelView",
+															"_id": "AAAAAAGNlifeline006label=",
+															"_parent": {
+																"$ref": "AAAAAAGNlifeline006name="
+															},
+															"text": "Cosmos DB"
+														}
+													]
+												}
+											],
+											"left": 1030,
+											"top": 50,
+											"width": 120,
+											"height": 1200
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg001=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg001model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg001label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg001="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg001model="
+													},
+													"text": "1: POST /api/productos"
+												}
+											],
+											"lineStyle": 1,
+											"points": "110:120;295:120"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg002=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg002model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg002label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg002="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg002model="
+													},
+													"text": "2: Validar JWT Token"
+												}
+											],
+											"lineStyle": 1,
+											"points": "295:160;350:160;350:180;295:180"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg003=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg003model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg003label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg003="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg003model="
+													},
+													"text": "3: crearProducto(request)"
+												}
+											],
+											"lineStyle": 1,
+											"points": "295:220;495:220"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg004=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg004model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg004label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg004="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg004model="
+													},
+													"text": "4: ejecutar(nombre, descripcion)"
+												}
+											],
+											"lineStyle": 1,
+											"points": "495:260;695:260"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg005=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg005model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg005label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg005="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg005model="
+													},
+													"text": "5: generarCodigo()"
+												}
+											],
+											"lineStyle": 1,
+											"points": "695:300;900:300"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg006=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg006model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg006label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg006="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg006model="
+													},
+													"text": "6: SELECT COUNT(*) + 1"
+												}
+											],
+											"lineStyle": 1,
+											"points": "900:340;1090:340"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg007=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg007model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg007label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg007="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg007model="
+													},
+													"text": "7: return contador"
+												}
+											],
+											"lineStyle": 2,
+											"points": "1090:380;900:380"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg008=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg008model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg008label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg008="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg008model="
+													},
+													"text": "8: return 'P01'"
+												}
+											],
+											"lineStyle": 2,
+											"points": "900:420;695:420"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg009=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg009model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg009label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg009="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg009model="
+													},
+													"text": "9: existePorCodigo(codigo)"
+												}
+											],
+											"lineStyle": 1,
+											"points": "695:460;900:460"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg010=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg010model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg010label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg010="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg010model="
+													},
+													"text": "10: SELECT WHERE codigo = ?"
+												}
+											],
+											"lineStyle": 1,
+											"points": "900:500;1090:500"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg011=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg011model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg011label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg011="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg011model="
+													},
+													"text": "11: return false"
+												}
+											],
+											"lineStyle": 2,
+											"points": "1090:540;900:540"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg012=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg012model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg012label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg012="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg012model="
+													},
+													"text": "12: return false"
+												}
+											],
+											"lineStyle": 2,
+											"points": "900:580;695:580"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg013=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg013model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg013label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg013="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg013model="
+													},
+													"text": "13: new Producto(codigo, nombre, descripcion)"
+												}
+											],
+											"lineStyle": 1,
+											"points": "695:620;750:620;750:640;695:640"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg014=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg014model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg014label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg014="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg014model="
+													},
+													"text": "14: guardar(producto)"
+												}
+											],
+											"lineStyle": 1,
+											"points": "695:680;900:680"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg015=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg015model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg015label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg015="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg015model="
+													},
+													"text": "15: INSERT INTO productos"
+												}
+											],
+											"lineStyle": 1,
+											"points": "900:720;1090:720"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg016=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg016model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg016label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg016="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg016model="
+													},
+													"text": "16: return producto persistido"
+												}
+											],
+											"lineStyle": 2,
+											"points": "1090:760;900:760"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg017=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg017model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg017label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg017="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg017model="
+													},
+													"text": "17: return Producto"
+												}
+											],
+											"lineStyle": 2,
+											"points": "900:800;695:800"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg018=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg018model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg018label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg018="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg018model="
+													},
+													"text": "18: return Producto"
+												}
+											],
+											"lineStyle": 2,
+											"points": "695:840;495:840"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg019=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg019model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg019label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg019="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg019model="
+													},
+													"text": "19: toResponse(producto)"
+												}
+											],
+											"lineStyle": 1,
+											"points": "495:880;550:880;550:900;495:900"
+										},
+										{
+											"_type": "UMLSeqMessageView",
+											"_id": "AAAAAAGNmsg020=",
+											"_parent": {
+												"$ref": "AAAAAAGNcrearprod003="
+											},
+											"model": {
+												"$ref": "AAAAAAGNmsg020model="
+											},
+											"subViews": [
+												{
+													"_type": "EdgeLabelView",
+													"_id": "AAAAAAGNmsg020label=",
+													"_parent": {
+														"$ref": "AAAAAAGNmsg020="
+													},
+													"model": {
+														"$ref": "AAAAAAGNmsg020model="
+													},
+													"text": "20: 201 Created + ProductoResponse"
+												}
+											],
+											"lineStyle": 2,
+											"points": "495:940;110:940"
+										}
+									]
+								}
+							],
+							"participants": [
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAAGNlifeline001model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "Cliente HTTP",
+									"represent": {
+										"$ref": "AAAAAAGNlifeline001model="
+									}
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAAGNlifeline002model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "Security Filter (JWT)",
+									"represent": {
+										"$ref": "AAAAAAGNlifeline002model="
+									}
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAAGNlifeline003model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "ProductoResource",
+									"represent": {
+										"$ref": "AAAAAAGNlifeline003model="
+									}
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAAGNlifeline004model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "ProductoService",
+									"represent": {
+										"$ref": "AAAAAAGNlifeline004model="
+									}
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAAGNlifeline005model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "ProductoRepository",
+									"represent": {
+										"$ref": "AAAAAAGNlifeline005model="
+									}
+								},
+								{
+									"_type": "UMLLifeline",
+									"_id": "AAAAAAGNlifeline006model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "Cosmos DB",
+									"represent": {
+										"$ref": "AAAAAAGNlifeline006model="
+									}
+								}
+							],
+							"messages": [
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg001model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "POST /api/productos",
+									"source": {
+										"$ref": "AAAAAAGNlifeline001model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline002model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg002model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "Validar JWT Token",
+									"source": {
+										"$ref": "AAAAAAGNlifeline002model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline002model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg003model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "crearProducto(request)",
+									"source": {
+										"$ref": "AAAAAAGNlifeline002model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline003model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg004model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "ejecutar(nombre, descripcion)",
+									"source": {
+										"$ref": "AAAAAAGNlifeline003model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg005model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "generarCodigo()",
+									"source": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg006model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "SELECT COUNT(*) + 1",
+									"source": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline006model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg007model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return contador",
+									"source": {
+										"$ref": "AAAAAAGNlifeline006model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg008model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return 'P01'",
+									"source": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg009model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "existePorCodigo(codigo)",
+									"source": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg010model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "SELECT WHERE codigo = ?",
+									"source": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline006model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg011model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return false",
+									"source": {
+										"$ref": "AAAAAAGNlifeline006model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg012model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return false",
+									"source": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg013model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "new Producto(codigo, nombre, descripcion)",
+									"source": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg014model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "guardar(producto)",
+									"source": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg015model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "INSERT INTO productos",
+									"source": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline006model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg016model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return producto persistido",
+									"source": {
+										"$ref": "AAAAAAGNlifeline006model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg017model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return Producto",
+									"source": {
+										"$ref": "AAAAAAGNlifeline005model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg018model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "return Producto",
+									"source": {
+										"$ref": "AAAAAAGNlifeline004model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline003model="
+									},
+									"messageSort": "reply"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg019model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "toResponse(producto)",
+									"source": {
+										"$ref": "AAAAAAGNlifeline003model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline003model="
+									},
+									"messageSort": "synchCall"
+								},
+								{
+									"_type": "UMLMessage",
+									"_id": "AAAAAAGNmsg020model=",
+									"_parent": {
+										"$ref": "AAAAAAGNcrearprod002="
+									},
+									"name": "201 Created + ProductoResponse",
+									"source": {
+										"$ref": "AAAAAAGNlifeline003model="
+									},
+									"target": {
+										"$ref": "AAAAAAGNlifeline001model="
+									},
+									"messageSort": "reply"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}
+

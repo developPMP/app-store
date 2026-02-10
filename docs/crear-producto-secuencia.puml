@@ -1,0 +1,84 @@
+@startuml crear-producto-secuencia
+!theme plain
+title POST /api/productos - Crear Producto\nArquitectura Hexagonal
+
+actor "Cliente HTTP" as Cliente
+participant "Security Filter\n(JWT)" as Security
+participant "ProductoResource\n<<Adapter In>>" as Resource
+participant "ProductoService\n<<Domain>>" as Service
+participant "ProductoRepository\n<<Port Out>>" as Repository
+database "PostgreSQL\n(Docker)" as DB
+
+== Autenticación ==
+Cliente -> Security: POST /api/productos\nAuthorization: Bearer {token}\n{nombre, descripcion}
+activate Security
+Security -> Security: Validar JWT Token
+Security -> Security: Verificar roles (@RolesAllowed)
+
+alt Token válido
+    Security -> Resource: crearProducto(request)
+    activate Resource
+
+    == Validación de Entrada ==
+    Resource -> Resource: Validar @Valid annotations
+
+    == Lógica de Dominio ==
+    Resource -> Service: ejecutar(nombre, descripcion)
+    activate Service
+    note right: Port In:\nCrearProductoUseCase
+
+    Service -> Repository: generarCodigo()
+    activate Repository
+    Repository -> DB: SELECT nextval('seq_producto')
+    activate DB
+    DB --> Repository: contador
+    deactivate DB
+    Repository --> Service: "P01"
+    deactivate Repository
+
+    Service -> Repository: existePorCodigo(codigo)
+    activate Repository
+    Repository -> DB: SELECT WHERE codigo = ?
+    activate DB
+    DB --> Repository: exists: false
+    deactivate DB
+    Repository --> Service: false
+    deactivate Repository
+
+    alt Producto ya existe
+        Service -> Service: throw ProductoYaExisteException
+        Service --> Resource: ProductoYaExisteException
+        Resource --> Cliente: 409 Conflict\nErrorResponse
+    else Producto no existe
+        Service -> Service: new Producto(codigo, nombre, descripcion)
+        note right: Entidad de dominio\ncon validaciones
+
+        Service -> Repository: guardar(producto)
+        activate Repository
+        note right: @Transactional
+        Repository -> DB: INSERT INTO productos
+        activate DB
+        DB --> Repository: producto persistido
+        deactivate DB
+        Repository --> Service: Producto
+        deactivate Repository
+
+        Service --> Resource: Producto
+        deactivate Service
+
+        == Mapeo y Respuesta ==
+        Resource -> Resource: toResponse(producto)
+        note right: Domain → DTO\nProductoResponse
+
+        Resource -> Resource: Crear header Location
+        Resource --> Cliente: 201 Created\nLocation: /api/productos/P01\nProductoResponse
+        deactivate Resource
+    end
+
+else Token inválido
+    Security --> Cliente: 401 Unauthorized\nErrorResponse
+end
+deactivate Security
+
+@enduml
+
