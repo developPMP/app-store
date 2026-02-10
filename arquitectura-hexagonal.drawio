@@ -1,0 +1,136 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="hexagonal" name="Arquitectura Hexagonal">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="titulo" value="Arquitectura Hexagonal - App Store Backend" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0078D4;" vertex="1" parent="1">
+          <mxGeometry x="480" y="20" width="640" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitulo" value="Quarkus 3.17 + Java 21 LTS + Contract First (OpenAPI) + PostgreSQL" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="520" y="60" width="560" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="hexagon" value="" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4CAF50;strokeWidth=4;" vertex="1" parent="1">
+          <mxGeometry x="520" y="250" width="480" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="hexagonLabel" value="DOMAIN&#xa;(Sin dependencias externas)" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#2E7D32;" vertex="1" parent="1">
+          <mxGeometry x="660" y="270" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="modelBox" value="Model&#xa;&#xa;Producto&#xa;Page&lt;T&gt;&#xa;DatosImpresion&#xa;MfManifest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4CAF50;strokeWidth=2;fontSize=11;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="340" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="portsInBox" value="Ports IN (Use Cases)&#xa;&#xa;CrearProductoUseCase&#xa;ConsultarProductoUseCase&#xa;ActualizarProductoUseCase&#xa;EliminarProductoUseCase&#xa;ImpresionUseCase&#xa;MfConfigUseCase" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;strokeWidth=2;fontSize=10;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="470" width="180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="serviceBox" value="Service (Lógica)&#xa;&#xa;ProductoService&#xa;ImpresionService&#xa;MfConfigService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5FE;strokeColor=#0288D1;strokeWidth=2;fontSize=11;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="560" y="630" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="portsOutBox" value="Ports OUT (Interfaces)&#xa;&#xa;ProductoRepository&#xa;PlantillaStorage&#xa;MfConfigRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;strokeColor=#C2185B;strokeWidth=2;fontSize=10;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="780" y="470" width="180" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapterInBox" value="ADAPTER IN (REST)&#xa;&#xa;ProductoResource&#xa;ImpresionResource&#xa;MfConfigResource&#xa;&#xa;ProductoRestMapper&#xa;GlobalExceptionHandler" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF9800;strokeWidth=3;fontSize=11;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="120" y="380" width="280" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapterOracleBox" value="ADAPTER OUT&#xa;(PostgreSQL)&#xa;&#xa;ProductoOracleAdapter&#xa;ProductoEntity (JPA)&#xa;ProductoEntityMapper&#xa;&#xa;Hibernate ORM&#xa;EntityManager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2185B;strokeWidth=3;fontSize=10;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="280" width="240" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapterCosmosBox" value="ADAPTER OUT&#xa;(Cosmos DB)&#xa;&#xa;MfConfigCosmosAdapter&#xa;&#xa;Azure Cosmos SDK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2185B;strokeWidth=3;fontSize=10;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="490" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="adapterBlobBox" value="ADAPTER OUT&#xa;(Blob Storage)&#xa;&#xa;PlantillaBlobAdapter&#xa;&#xa;Azure Storage SDK (SAS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2185B;strokeWidth=3;fontSize=10;fontColor=#333333;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="640" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="httpClient" value="HTTP Client&#xa;(Angular)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0078D4;fontColor=#FFFFFF;strokeColor=#005A9E;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="200" width="140" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="postgresql" value="PostgreSQL&#xa;Database" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#336791;fontColor=#FFFFFF;strokeColor=#23527C;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="310" width="100" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="cosmosDB" value="Cosmos DB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#0078D4;fontColor=#FFFFFF;strokeColor=#005A9E;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="510" width="100" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="blobStorage" value="Blob Storage&#xa;(plantillas/)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9800;fontColor=#FFFFFF;strokeColor=#E65100;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1430" y="665" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="openapiSpec" value="OpenAPI&#xa;Spec (YAML)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6C2DC7;fontColor=#FFFFFF;strokeColor=#4A1E8C;fontSize=10;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="100" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow1" value="REST API (JWT)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=3;strokeColor=#0078D4;fontSize=10;fontColor=#0078D4;" edge="1" parent="1" source="httpClient" target="adapterInBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow2" value="generates" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.25;strokeWidth=2;strokeColor=#6C2DC7;fontSize=9;fontColor=#6C2DC7;dashed=1;" edge="1" parent="1" source="openapiSpec" target="adapterInBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow3" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;strokeColor=#FF9800;fontSize=10;fontColor=#FF9800;" edge="1" parent="1" source="adapterInBox" target="portsInBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow4" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;strokeColor=#0288D1;fontSize=9;fontColor=#0288D1;dashed=1;" edge="1" parent="1" source="portsInBox" target="serviceBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow5" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;strokeColor=#C2185B;fontSize=10;fontColor=#C2185B;" edge="1" parent="1" source="serviceBox" target="portsOutBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow6" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;strokeWidth=2;strokeColor=#C2185B;fontSize=9;fontColor=#C2185B;dashed=1;" edge="1" parent="1" source="portsOutBox" target="adapterOracleBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow7" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;strokeColor=#C2185B;fontSize=9;fontColor=#C2185B;dashed=1;" edge="1" parent="1" source="portsOutBox" target="adapterCosmosBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow8" value="implements" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;strokeWidth=2;strokeColor=#C2185B;fontSize=9;fontColor=#C2185B;dashed=1;" edge="1" parent="1" source="portsOutBox" target="adapterBlobBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow9" value="JDBC" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;strokeWidth=3;strokeColor=#336791;fontSize=10;fontColor=#336791;" edge="1" parent="1" source="adapterOracleBox" target="postgresql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow10" value="SDK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryPerimeter=0;strokeWidth=3;strokeColor=#0078D4;fontSize=10;fontColor=#0078D4;" edge="1" parent="1" source="adapterCosmosBox" target="cosmosDB">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrow11" value="SDK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=3;strokeColor=#FF9800;fontSize=10;fontColor=#FF9800;" edge="1" parent="1" source="adapterBlobBox" target="blobStorage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="840" width="280" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="legendTitle" value="Leyenda" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="95" y="850" width="80" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1desc" value="──── Flujo HTTP/SDK" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#0078D4;" vertex="1" parent="1">
+          <mxGeometry x="100" y="885" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2desc" value="──── Dependencia (uses)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#FF9800;" vertex="1" parent="1">
+          <mxGeometry x="100" y="910" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3desc" value="- - - - Implementa (interface)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="100" y="935" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4desc" value="⬡ Domain (hexágono)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#4CAF50;" vertex="1" parent="1">
+          <mxGeometry x="100" y="960" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5desc" value="▭ Adapter IN (REST)" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#FF9800;" vertex="1" parent="1">
+          <mxGeometry x="100" y="985" width="200" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rules" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#FF9800;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="440" y="840" width="500" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="rulesTitle" value="Reglas de Dependencia (Hexagonal)" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="520" y="850" width="340" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="rule1" value="✅ Domain NO importa nada de Adapter (ni IN ni OUT)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="885" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rule2" value="✅ Domain solo depende de interfaces (Ports IN/OUT)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="910" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rule3" value="✅ Adapter IN → usa Port IN (inyecta UseCase)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="935" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rule4" value="✅ Adapter OUT → implementa Port OUT (Repository)" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="960" width="450" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="rule5" value="❌ Domain NUNCA importa: JPA, Cosmos, Blob, JAX-RS" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#C62828;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="985" width="450" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
